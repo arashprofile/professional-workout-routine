@@ -430,6 +430,21 @@
         margin-inline: auto;
       }
     }
+  
+    @keyframes logoFloatHover {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-4px) rotate(-1.5deg);
+      }
+    }
+
+    .logo-float-anim {
+      animation: logoFloatHover 3.4s ease-in-out infinite;
+      will-change: transform;
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
@@ -450,7 +465,7 @@
         <div class="flex items-center gap-3">
           <!-- لوگوی اختصاصی حرف انگلیسی A با هالتر افقی و صفحات وزنه بدون پس‌زمینه -->
           <div class="w-12 h-12 shrink-0 flex items-center justify-center">
-            <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="w-11 h-11 logo-float-anim" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="logoBar" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0%" stop-color="#f97316"/>
@@ -534,7 +549,7 @@
         </div>
 
         <p class="text-[11px] text-slate-300 leading-5 mb-2.5 whitespace-pre-line">هر عددی که وارد کنید بلافاصله ذخیره می‌شود، برای ذخیره دائمی در حافظه شخصی از دکمه‌های پایین استفاده کنید.
-نام فایل A workout routine با یک تاریخ در انتهای آن است که با پسوند Json ذخیره می شود.</p>
+نام فایل APWR و یک تاریخ در انتهای آن است که با پسوند Json ذخیره می شود.</p>
 
         <!-- دکمه ذخیره سازی در سمت راست و دکمه بارگذاری در سمت چپ -->
         <div class="grid grid-cols-2 gap-2.5">
@@ -1395,7 +1410,7 @@
         };
 
         const jsonStr = JSON.stringify(payload, null, 2);
-        const fileName = `A workout routine ${fileSafeDate}.json`;
+        const fileName = `APWR_${fileSafeDate}.json`;
 
         const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
         const url = URL.createObjectURL(blob);
